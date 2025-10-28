@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>عرض المنشورات</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      color: #333;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+    }
+    .post {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 15px;
+      margin: 10px 0;
+    }
+    .post h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+    .post p {
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>قائمة المنشورات</h1>
+  <div id="posts"></div>
+
+  <script>
+    const container = document.getElementById('posts');
+
+    fetch('https://jsonplaceholder.typicode.com/posts')
+      .then(response => response.json())
+      .then(data => {
+        data.forEach(post => {
+          const div = document.createElement('div');
+          div.className = 'post';
+          div.innerHTML = `
+            <h2>${post.title}</h2>
+            <p>${post.body}</p>
+          `;
+          container.appendChild(div);
+        });
+      })
+      .catch(error => {
+        container.innerHTML = '<p>حدث خطأ أثناء جلب البيانات.</p>';
+        console.error(error);
+      });
+  </script>
+</body>
+</html>
